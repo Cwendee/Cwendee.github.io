@@ -1,0 +1,224 @@
+TEST123<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔄 Rotara – Savings Circle Management App | Pruddieverse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0b132b',
+            glow: '#4cc9f0'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tag {
+      background: #1e293b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .badge {
+      background: #065f46;
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .cta {
+      transition: all 0.3s ease;
+    }
+    .cta span {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .cta:hover {
+      box-shadow: 0 0 25px #4cc9f0;
+    }
+    .cta:hover span {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="bg-midnight text-gray-200 min-h-screen">
+
+<nav class="flex justify-between items-center px-10 py-6">
+  <a href="../index.html" class="text-white font-semibold text-xl">Pruddieverse</a>
+  <a href="../projects.html" class="text-gray-300 hover:text-white transition text-sm">
+    ← Back to Laboratory
+  </a>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-16 space-y-14">
+
+  <header>
+    <h1 class="text-3xl font-semibold text-white mb-3">
+      🔄 Rotara – Savings Circle Management App
+    </h1>
+
+    <p class="text-gray-300 max-w-2xl mb-4">
+      Designed, built and deployed a full-stack, mobile-friendly web app that digitises
+      rotating savings circles (Ajo/Esusu): who pays, who collects when, late fees and
+      payouts. Rotara keeps the records and never holds money.
+    </p>
+
+    <div class="flex flex-wrap gap-3 items-center">
+      <span class="badge">Live pilot 🚀</span>
+      <span class="text-gray-400 text-sm">Personal project · Solo build · December 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">🎯 Problem &amp; Objective</h2>
+    <p class="text-gray-300 leading-relaxed">
+      Savings circles are one of the most trusted ways people save in Nigeria. Members
+      contribute a fixed amount every month, and each month one member collects the whole
+      pot. The circles I belong to are run by one person who tracks several groups, from
+      &#8358;20k to &#8358;500k a month, using bank alerts, screenshots and WhatsApp chats.
+    </p>
+    <p class="text-gray-300 leading-relaxed mt-4">
+      The biggest headache was late payers delaying payouts, along with keeping an accurate
+      record of who has paid, who is next to collect and what late fees are owed. My
+      objective was to build a simple app that replaces that manual work, is easy enough
+      for every member to use on a phone, and costs nothing to run.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">🏗️ High-Level Architecture</h2>
+    <div class="space-y-3">
+      <div class="bg-slate-800 rounded-lg px-5 py-4 flex items-start gap-4">
+        <span class="text-blue-400 font-mono text-sm mt-0.5">01</span>
+        <div>
+          <p class="text-white font-medium text-sm">Frontend (Next.js 15, React 19, Tailwind CSS)</p>
+          <p class="text-gray-400 text-sm mt-1">Installable, mobile-first web app with separate admin and member views</p>
+        </div>
+      </div>
+      <div class="flex justify-center text-gray-600 text-lg">↓</div>
+      <div class="bg-slate-800 rounded-lg px-5 py-4 flex items-start gap-4">
+        <span class="text-blue-400 font-mono text-sm mt-0.5">02</span>
+        <div>
+          <p class="text-white font-medium text-sm">Server Actions &amp; API Routes (TypeScript)</p>
+          <p class="text-gray-400 text-sm mt-1">Server-only logic for login, payments, approvals, reports and CSV export</p>
+        </div>
+      </div>
+      <div class="flex justify-center text-gray-600 text-lg">↓</div>
+      <div class="bg-slate-800 rounded-lg px-5 py-4 flex items-start gap-4">
+        <span class="text-blue-400 font-mono text-sm mt-0.5">03</span>
+        <div>
+          <p class="text-white font-medium text-sm">Supabase (PostgreSQL, Auth, Storage, pg_cron)</p>
+          <p class="text-gray-400 text-sm mt-1">Database with row-level security, phone-based auth, payment-proof storage and scheduled jobs</p>
+        </div>
+      </div>
+      <div class="flex justify-center text-gray-600 text-lg">↓</div>
+      <div class="bg-slate-800 rounded-lg px-5 py-4 flex items-start gap-4">
+        <span class="text-blue-400 font-mono text-sm mt-0.5">04</span>
+        <div>
+          <p class="text-white font-medium text-sm">Vercel (Hosting &amp; Cron)</p>
+          <p class="text-gray-400 text-sm mt-1">Continuous deployment from GitHub, plus a daily keep-alive job</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">⚙️ Key Features</h2>
+    <ul class="space-y-3 text-gray-300 leading-relaxed list-disc list-inside">
+      <li><strong class="text-white">Group &amp; round setup:</strong> admins create groups with an amount, number of slots (months), a first-month transfer charge and a late fee. Starting a round generates every month, payment due and payout automatically.</li>
+      <li><strong class="text-white">Proof of payment:</strong> members tap "I've paid" and upload a screenshot, and the admin approves it in one place.</li>
+      <li><strong class="text-white">Automatic late fees:</strong> a nightly database job adds the late fee to any payment still unpaid at month-end.</li>
+      <li><strong class="text-white">WhatsApp reminders:</strong> one-tap personal reminders and group updates showing who still owes, sent through WhatsApp links with no paid messaging API.</li>
+      <li><strong class="text-white">Self-service joining:</strong> invite links and join requests, with the admin approving new members.</li>
+      <li><strong class="text-white">Reports:</strong> printable summaries and CSV export for record-keeping.</li>
+      <li><strong class="text-white">Installable app:</strong> members can add Rotara to their phone's home screen like a native app.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">🧠 Key Design Decisions</h2>
+    <div class="space-y-6 text-gray-300 leading-relaxed">
+      <div>
+        <p class="text-white font-medium mb-1">Records only, never money</p>
+        <p>Rotara tracks contributions and payouts but never moves or holds funds, and it stores no bank account numbers. This keeps the app simple and low-risk, and members trust it more.</p>
+      </div>
+      <div>
+        <p class="text-white font-medium mb-1">Phone number + PIN login</p>
+        <p>Members log in with their phone number and a 6-digit PIN instead of email. This suits how the members actually communicate and needs no SMS costs.</p>
+      </div>
+      <div>
+        <p class="text-white font-medium mb-1">Security built into the database</p>
+        <p>Row-level security on every table ensures members only see their own data, while admins manage the groups. Rate limiting locks a phone number out after repeated wrong PINs, login attempts are recorded server-side and pruned after 30 days, and screenshot uploads are restricted to images under 4 MB at the storage level.</p>
+      </div>
+      <div>
+        <p class="text-white font-medium mb-1">Privacy-aware member profiles</p>
+        <p>Members can choose a nickname to show to other members, while admins still see full official names for accurate record-keeping.</p>
+      </div>
+      <div>
+        <p class="text-white font-medium mb-1">Zero-cost infrastructure</p>
+        <p>The entire stack runs on free tiers. A Vercel cron job pings the database daily so the free Supabase project is never paused for inactivity, and schema changes are shipped as versioned SQL migration scripts.</p>
+      </div>
+      <div>
+        <p class="text-white font-medium mb-1">Web app first, mobile store later</p>
+        <p>I chose an installable web app over a native mobile app for the pilot. It ships faster, works on any phone, and is easy to update, with a Google Play version planned after the pilot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">🛠️ Tools &amp; Technologies</h2>
+    <div class="flex flex-wrap gap-3">
+      <span class="tag">Next.js 15</span>
+      <span class="tag">React 19</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Tailwind CSS</span>
+      <span class="tag">Supabase (PostgreSQL)</span>
+      <span class="tag">Supabase Auth</span>
+      <span class="tag">Supabase Storage</span>
+      <span class="tag">Row-Level Security</span>
+      <span class="tag">pg_cron</span>
+      <span class="tag">Vercel</span>
+      <span class="tag">Vercel Cron</span>
+      <span class="tag">PWA</span>
+      <span class="tag">WhatsApp deep links</span>
+      <span class="tag">GitHub</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">💡 Key Learnings</h2>
+    <ul class="space-y-3 text-gray-300 leading-relaxed list-disc list-inside">
+      <li>Building for real users, my own community, means designing around how they already work, such as WhatsApp and payment screenshots, instead of forcing new habits.</li>
+      <li>Security and privacy belong in the data layer from day one, not bolted on later.</li>
+      <li>Free-tier infrastructure can run a real product if you plan for its limits, like inactivity pauses.</li>
+      <li>Trust is a feature: user concerns about strangers joining shaped the approval-based join flow.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-4">✅ Outcome</h2>
+    <p class="text-gray-300 leading-relaxed">
+      Rotara is live and being piloted with the savings circles it was built for. It turns
+      a manual, chat-based process into a clear, shared record of payments, payouts and
+      late fees, which members and the admin can check at any time.
+    </p>
+  </section>
+
+</main>
+
+<footer class="text-center text-sm text-gray-400 py-10">
+  © 2026 Prudence Anumudu
+</footer>
+
+</body>
+</html>
