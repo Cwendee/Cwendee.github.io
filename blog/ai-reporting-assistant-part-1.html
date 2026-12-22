@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Building an AI Reporting Assistant, Part 1 | Pruddieverse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0b132b',
+            glow: '#4cc9f0'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  class="text-gray-200 min-h-screen bg-fixed bg-center bg-cover"
+  style="background-image: url('../assets/images/blog-bg.jpg');"
+>
+
+<nav class="flex justify-between items-center px-10 py-6">
+  <a href="../index.html" class="text-white font-semibold text-xl">Pruddieverse</a>
+  <a href="../blog.html" class="text-gray-300 hover:text-white transition text-sm">
+    ← Back to Blog
+  </a>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-20">
+  <div class="bg-midnight/80 rounded-3xl p-10 space-y-14 shadow-2xl ring-1 ring-white/10 backdrop-blur-sm">
+
+  <!-- HEADER -->
+  <header class="space-y-4">
+    <h1 class="text-3xl font-semibold text-white">
+      🤖 Building an AI Reporting Assistant, Part 1 📊
+    </h1>
+    <p class="text-gray-400">
+      How I turned a month of operations data into a performance summary in seconds, and what real-world data taught me along the way.
+    </p>
+  </header>
+
+  <!-- SECTION 1 -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-white tracking-tight">1️⃣ The Problem: Reports That Eat Your Afternoon 🕰️</h2>
+    <p>
+      Many operations roles involve a recurring performance report. The data usually arrives as spreadsheets, and turning it into a clean summary is careful, manual work: filtering, counting, checking totals, and reading through free-text notes to understand what went wrong.
+    </p>
+    <p>
+      It's the kind of repetitive, rules-based work that automation handles well. So I'm building an <strong>AI Ops Reporting Assistant</strong> to do it, using a sample dataset I created.
+    </p>
+    <p>
+      I'll share what I learn as I build it, one milestone at a time. This is Part 1. 🌱
+    </p>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-white tracking-tight">2️⃣ What I've Built So Far 🛠️</h2>
+    <p>
+      I used <strong>n8n</strong>, an open-source workflow automation tool, and ran it on my own laptop with Docker. The workflow has four steps:
+    </p>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li>📤 <strong>Upload:</strong> a simple web form where I upload the Excel file and pick the report month.</li>
+      <li>📄 <strong>Read:</strong> n8n extracts every row from the spreadsheet.</li>
+      <li>🧮 <strong>Summarise:</strong> a short JavaScript step keeps only that month's rows and counts each location's successful, pending, failed and cancelled requests, plus its success rate.</li>
+      <li>📥 <strong>Output:</strong> the summary comes back as a CSV file.</li>
+    </ol>
+    <p>
+      I tested it on a sample dataset of 120 made-up requests across four locations. The totals matched the raw data exactly: 120 requests, 86 successful, a 72% success rate overall. ✅
+    </p>
+    <p>
+      <strong>Checking totals against the source matters in any report, and an automated report needs that check even more.</strong>
+    </p>
+    <p>
+      Then I tried it on a real-world workbook laid out differently from my test file, and that's where the next lesson came from.
+    </p>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-white tracking-tight">3️⃣ What Went Wrong, and What It Taught Me 🧠</h2>
+    <p>
+      Most of this stage went on setup and debugging, and that's where I learned the most.
+    </p>
+    <p>
+      💸 <strong>Free trials end.</strong> My n8n cloud trial had expired, so I switched to the free self-hosted Community Edition. Running it myself meant learning Docker, which is worth knowing anyway.
+    </p>
+    <p>
+      ⚡ <strong>Tools change fast.</strong> The quick install method I first planned to use had just been retired in n8n 3.0, so I had to check the current documentation rather than rely on older tutorials.
+    </p>
+    <p>
+      🔍 <strong>Read the error message carefully.</strong> When my month filter failed with "1 row couldn't be read", the number told me the problem wasn't the dates at all: the step was receiving the form submission instead of the spreadsheet rows.
+    </p>
+    <p>
+      🗂️ <strong>Real-world data is messier than sample data.</strong> A workbook laid out differently from my test file produced a summary that looked right but was incomplete. That's the most dangerous kind of error, and I only caught it because I compared the output with what I expected.
+    </p>
+    <p>
+      <strong>Automation doesn't remove the need to understand your data. It makes that understanding more important.</strong>
+    </p>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-white tracking-tight">🎯 What's Next</h2>
+    <p>
+      First, I'll make the workflow handle differently structured workbooks, so it always summarises the full month. Then comes the AI part.
+    </p>
+    <p>
+      The slowest part of this kind of reporting isn't the counting. It's reading the free-text notes, which different people write in different ways, so the same problem can be described five different ways.
+    </p>
+    <p>
+      In Part 2, I'll connect <strong>Claude</strong> to the workflow so it sorts each note into a clear category and returns the result in a structured format the workflow can count. After that, it will flag locations that need attention and draft a written summary. 🚀
+    </p>
+    <p>
+      I'll share each milestone here and on LinkedIn. If you work in operations and spend hours on reports like these, I'd love to hear what you'd automate first. 💬
+    </p>
+  </section>
+
+  </div>
+</main>
+
+<footer class="text-center text-sm text-gray-400 py-10">
+  © <span id="year"></span> Prudence Anumudu
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
